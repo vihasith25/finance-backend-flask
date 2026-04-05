@@ -17,3 +17,19 @@ Backend system with role-based access control and financial analytics.
 
 ## Tech Stack
 Flask, SQLite, SQLAlchemy
+
+## Sample API Usage
+
+### Create User
+POST /users  
+Header: role: admin  
+
+{
+  "name": "test",
+  "email": "test@mail.com",
+  "role": "admin"
+}
+
+### Get Dashboard
+GET /dashboard  
+Header: role: viewer
