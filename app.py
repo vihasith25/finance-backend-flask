@@ -31,6 +31,7 @@ with app.app_context():
     db.create_all()
 
 # ---------------- RBAC ----------------
+# Role-based access control decorator
 def check_role(roles):
     def decorator(func):
         @wraps(func)
@@ -143,6 +144,7 @@ def delete_transaction(id):
     return {"message": "Deleted"}
 
 # ---------------- DASHBOARD ----------------
+# Dashboard aggregation logic for income, expense, and analytics
 @app.route("/dashboard", methods=["GET"])
 @check_role(["admin", "analyst", "viewer"])
 def dashboard():
